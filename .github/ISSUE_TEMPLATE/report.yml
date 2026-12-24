@@ -1,0 +1,17 @@
+name: Execution Report
+description: Report completed or blocked work
+title: "[REPORT] "
+labels: ["report", "status:review-required"]
+body:
+  - type: input
+    id: task_id
+    attributes: {label: Task ID}
+    validations: {required: true}
+  - type: dropdown
+    id: result
+    attributes: {label: Result, options: [PASS, PARTIAL, FAIL, BLOCKED, NOT TESTED]}
+    validations: {required: true}
+  - type: textarea
+    id: evidence
+    attributes: {label: Work, files, commit/PR, tests, screenshots, blockers, next step}
+    validations: {required: true}

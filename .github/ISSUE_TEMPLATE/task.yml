@@ -1,0 +1,27 @@
+name: AI Task
+description: Assign a scoped project task
+title: "[TASK] "
+labels: ["task", "status:pending"]
+body:
+  - type: input
+    id: task_id
+    attributes: {label: Task ID, placeholder: IFE-000}
+    validations: {required: true}
+  - type: dropdown
+    id: owner
+    attributes:
+      label: Owner
+      options: [ChatGPT, AI Coding Assistant, AI World Builder, AI Asset Researcher, AI Reviewer, Project Executor]
+    validations: {required: true}
+  - type: dropdown
+    id: priority
+    attributes: {label: Priority, options: [P0, P1, P2]}
+    validations: {required: true}
+  - type: textarea
+    id: description
+    attributes: {label: Description}
+    validations: {required: true}
+  - type: textarea
+    id: acceptance
+    attributes: {label: Acceptance criteria and evidence}
+    validations: {required: true}
