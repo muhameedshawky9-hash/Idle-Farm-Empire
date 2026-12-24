@@ -1,0 +1,22 @@
+name: Repository Guard
+on:
+  pull_request:
+  push:
+    branches: [main]
+permissions:
+  contents: read
+jobs:
+  guard:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Reject forbidden paths
+        shell: bash
+        run: |
+          set -euo pipefail
+          forbidden='(^|/)(Library|Temp|Obj|Logs|UserSettings)/|\.(keystore|jks|p12|pfx|pem|key)$|(^|/)\.env($|\.)'
+          if git ls-files | grep -E "$forbidden"; then
+            echo "Forbidden generated or secret-bearing path found."
+            exit 1
+          fi
+          echo "Repository guard passed."
